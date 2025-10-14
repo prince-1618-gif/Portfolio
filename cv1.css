@@ -121,6 +121,7 @@ span{
     display: flex;
     align-items: center;
     gap: 7em;
+    margin-top: 100px;
     padding: 30px 12% 0;
 }
 .home-content{
@@ -426,3 +427,4 @@ span{
         padding: 20px 0;
     }
 }
+

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Prince Pandey{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="admin-header">
+        <h1 class="section-heading">Portfolio <span>Admin</span></h1>
+        <form action="{{ url_for('admin_logout') }}" method="POST">
+            <button type="submit" class="btn-2">Log Out</button>
+        </form>
+    </div>
+
+    <div class="info-card">
+        <h2 class="card-title">Add New Project</h2>
+        <form action="{{ url_for('add_project') }}" method="POST" class="admin-form">
+            <input type="text" name="title" placeholder="Project Title" required>
+            <input type="text" name="tech_stack" placeholder="Tech Stack (e.g., Python, Flask, SQLite, HTML, CSS)" required>
+            <input type="url" name="github_url" placeholder="GitHub URL (optional)">
+            <input type="url" name="live_url" placeholder="Live Demo URL (optional)">
+            <textarea name="description" rows="4" placeholder="Short project description" required></textarea>
+            <label class="checkbox-label">
+                <input type="checkbox" name="featured" checked> Show in Featured Projects on Home Page
+            </label>
+            <button type="submit" class="btn-1">Add Project</button>
+        </form>
+    </div>
+
+    <div class="info-card">
+        <h2 class="card-title">Saved Projects ({{ projects|length }})</h2>
+        {% if projects %}
+            <div class="admin-list">
+                {% for project in projects %}
+                    <div class="admin-item">
+                        <div>
+                            <strong>{{ project['title'] }}</strong>
+                            <span class="meta-tag">{{ project['tech_stack'] }}</span>
+                        </div>
+                        <form action="{{ url_for('delete_project', project_id=project['id']) }}" method="POST">
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No projects yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="info-card">
+        <h2 class="card-title">Contact Messages ({{ messages|length }})</h2>
+        {% if messages %}
+            <div class="admin-list">
+                {% for msg in messages %}
+                    <div class="admin-item admin-message">
+                        <div>
+                            <strong>{{ msg['full_name'] }}</strong> &lt;{{ msg['email'] }}&gt;
+                            {% if msg['phone'] %}| {{ msg['phone'] }}{% endif %}
+                            <div class="meta-tag">
+                                Subject: {{ msg['subject'] }} |
+                                Email Notified: {{ 'Yes' if msg['email_sent'] else 'No' }} |
+                                {{ msg['created_at'] }}
+                            </div>
+                            <p class="message-body">{{ msg['message'] }}</p>
+                        </div>
+                        <form action="{{ url_for('delete_message', message_id=msg['id']) }}" method="POST">
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No contact messages yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

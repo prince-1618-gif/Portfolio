@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Experience | Prince Pandey{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1 class="section-heading">My <span>Experience</span></h1>
+
+    <div class="info-card">
+        <h2 class="card-title">Fresher — Seeking Internship / Trainee Role</h2>
+        <ul class="detail-list">
+            <li>Currently a 4th-semester B.Sc. (Hons.) Computer Science student actively looking for my first industry internship or trainee developer opportunity.</li>
+            <li>Building hands-on projects with HTML, CSS, JavaScript, Python, Flask, and SQLite to strengthen real-world problem-solving skills.</li>
+            <li>Eager to collaborate with engineering teams, learn production workflows, and contribute from day one.</li>
+        </ul>
+        <div class="card-actions">
+            <a href="{{ url_for('projects') }}" class="btn-2">Explore My Projects</a>
+            <a href="{{ url_for('contact') }}" class="btn-1">Contact Me</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

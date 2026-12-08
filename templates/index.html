@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Prince Pandey | Web Developer Portfolio{% endblock %}
+
+{% block content %}
+<section class="home">
+    <div class="home-content">
+        <h3>Hello</h3>
+        <h1>I'm <span>Prince Pandey</span><br>A Web Developer</h1>
+        <p class="hero-bio">
+            I am a hardworking Computer Science (Hons) student currently in my 4th semester.
+            I build responsive websites with HTML and CSS and am expanding my skills in Python,
+            Flask, and JavaScript. I am seeking an internship or trainee developer role where I can
+            apply my skills, gain real-world experience, and contribute to meaningful projects.
+        </p>
+        <div class="btn-box">
+            <a href="{{ url_for('contact') }}" class="btn-1">Hire Me</a>
+            <a href="{{ url_for('projects') }}" class="btn-2">Projects</a>
+        </div>
+    </div>
+    <div class="img-box">
+        <img src="{{ url_for('static', filename='img.jpg') }}" alt="Prince Pandey profile photo">
+    </div>
+</section>
+
+<section class="about">
+    <div class="about-img">
+        <img src="{{ url_for('static', filename='img.jpg') }}" alt="Prince Pandey">
+    </div>
+    <div class="about-content">
+        <h2 class="heading">About <span>Me</span></h2>
+        <h3>Web <span>Development</span></h3>
+        <p>
+            I'm an aspiring full-stack developer building practical web apps with HTML, CSS,
+            JavaScript, and Python (Flask + SQLite). Explore my projects and skills to see what
+            I've been working on.
+        </p>
+        <a href="{{ url_for('experience') }}" class="btn-2">Experience</a>
+    </div>
+</section>
+
+{% if featured_projects %}
+<section class="projects-section home-projects">
+    <h2 class="section-heading">Featured <span>Projects</span></h2>
+    <div class="projects-grid">
+        {% for project in featured_projects %}
+            <article class="project-card">
+                <h3>{{ project['title'] }}</h3>
+                <p class="project-desc">{{ project['description'] }}</p>
+                <p class="project-tech"><strong>Tech:</strong> {{ project['tech_stack'] }}</p>
+                <div class="project-links">
+                    {% if project['github_url'] %}
+                        <a href="{{ project['github_url'] }}" target="_blank" rel="noopener noreferrer" class="btn-1">GitHub</a>
+                    {% endif %}
+                    {% if project['live_url'] %}
+                        <a href="{{ project['live_url'] }}" target="_blank" rel="noopener noreferrer" class="btn-2">Live Demo</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+    <div class="projects-more">
+        <a href="{{ url_for('projects') }}" class="btn-2">View All Projects</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

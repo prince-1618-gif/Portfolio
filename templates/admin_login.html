@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Prince Pandey{% endblock %}
+
+{% block content %}
+<section class="contact-form">
+    <h2 class="contact-me">Admin <span>Login</span></h2>
+    {% if not configured %}
+        <div class="info-card">
+            <p class="empty-state">
+                Set <code>ADMIN_PASSWORD</code> in your <code>.env</code> file (copied from <code>.env.example</code>) to enable admin login.
+            </p>
+        </div>
+    {% endif %}
+    <form action="{{ url_for('admin_login') }}" method="POST">
+        <div class="input-box">
+            <input type="password" name="password" placeholder="Admin Password" required>
+        </div>
+        <input type="submit" value="Log In" class="btn-1">
+    </form>
+</section>
+{% endblock %}

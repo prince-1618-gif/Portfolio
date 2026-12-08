@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Me | Prince Pandey{% endblock %}
+
+{% block content %}
+<section class="contact-form">
+    <h2 class="contact-me">Contact <span>Me</span></h2>
+    <form action="{{ url_for('contact') }}" method="POST">
+        <!-- Hidden honeypot field to deter spam bots -->
+        <div class="honeypot-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="input-box">
+            <input type="text" name="full_name" placeholder="Full Name" value="{{ form_data.get('full_name', '') }}" required>
+            <input type="email" name="email" placeholder="Email Address" value="{{ form_data.get('email', '') }}" required>
+        </div>
+        <div class="input-box">
+            <input type="tel" name="phone" placeholder="Phone Number (Optional)" value="{{ form_data.get('phone', '') }}">
+            <input type="text" name="subject" placeholder="Subject" value="{{ form_data.get('subject', '') }}" required>
+        </div>
+        <textarea name="message" cols="30" rows="8" placeholder="Your Message" required>{{ form_data.get('message', '') }}</textarea>
+        <input type="submit" value="Send Message" class="btn-1">
+    </form>
+</section>
+{% endblock %}

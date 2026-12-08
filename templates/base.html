@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Prince Pandey | Portfolio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cv1.css') }}">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMenu()">
+            <i class="bx bx-menu"></i>
+        </button>
+        <a href="{{ url_for('home') }}" class="logo"><span>Pri</span>nce</a>
+        <nav class="navbar" id="navbar">
+            <a href="{{ url_for('home') }}" class="{% if active_page == 'home' %}active{% endif %}">Portfolio</a>
+            <a href="{{ url_for('skills') }}" class="{% if active_page == 'skills' %}active{% endif %}">Skills</a>
+            <a href="{{ url_for('experience') }}" class="{% if active_page == 'experience' %}active{% endif %}">Experience</a>
+            <a href="{{ url_for('projects') }}" class="{% if active_page == 'projects' %}active{% endif %}">Projects</a>
+            <a href="{{ url_for('education') }}" class="{% if active_page == 'education' %}active{% endif %}">Education</a>
+            <a href="{{ url_for('about') }}" class="{% if active_page == 'about' %}active{% endif %}">About</a>
+        </nav>
+        <a href="{{ url_for('contact') }}" class="contact">Contact Me</a>
+    </header>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, msg in messages %}
+                        <div class="flash-message flash-{{ category }}">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="social">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="bx bxl-twitter"></i></a>
+        </div>
+        <ul class="list">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('skills') }}">Skills</a></li>
+            <li><a href="{{ url_for('projects') }}">Projects</a></li>
+            <li><a href="{{ url_for('about') }}">About Me</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+        </ul>
+        <p class="copyright">&copy; 2026 Prince Pandey | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navbar = document.getElementById('navbar');
+            const toggleBtn = document.querySelector('.menu-toggle');
+            const isOpen = navbar.classList.toggle('active');
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Projects | Prince Pandey{% endblock %}
+
+{% block content %}
+<section class="page-section projects-section">
+    <h1 class="section-heading">My <span>Projects</span></h1>
+
+    {% if projects %}
+        <div class="projects-grid">
+            {% for project in projects %}
+                <article class="project-card">
+                    <h3>{{ project['title'] }}</h3>
+                    <p class="project-desc">{{ project['description'] }}</p>
+                    <p class="project-tech"><strong>Tech Stack:</strong> {{ project['tech_stack'] }}</p>
+                    <div class="project-links">
+                        {% if project['github_url'] %}
+                            <a href="{{ project['github_url'] }}" target="_blank" rel="noopener noreferrer" class="btn-1">GitHub</a>
+                        {% endif %}
+                        {% if project['live_url'] %}
+                            <a href="{{ project['live_url'] }}" target="_blank" rel="noopener noreferrer" class="btn-2">Live Demo</a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="info-card">
+            <p class="empty-state">No projects added yet. Add projects from the Admin page.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

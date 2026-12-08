@@ -1,0 +1,686 @@
+/* =========================
+   Base Styles & Resets
+   ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    list-style: none;
+}
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+body {
+    background: #f1f1f1;
+    color: black;
+    padding-top: 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+}
+
+/* =========================
+   Header & Navigation
+   ========================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 10%;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+.logo {
+    font-size: 25px;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.logo:hover {
+    color: orangered;
+    text-shadow: 0 0 25px orangered, 0 0 50px orangered;
+    transform: scale(1.05);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.navbar a {
+    font-size: 16px;
+    color: white;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: orangered;
+    border-bottom: 3px solid orangered;
+}
+
+.contact {
+    padding: 10px 24px;
+    background-color: wheat;
+    color: black;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.contact:hover {
+    background-color: orangered;
+    box-shadow: 0 0 25px orangered;
+    color: white;
+}
+
+/* =========================
+   Flash Messages
+   ========================= */
+.flash-container {
+    max-width: 900px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+}
+
+.flash-message {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.flash-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #34d399;
+}
+
+.flash-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #f87171;
+}
+
+/* =========================
+   Home Section
+   ========================= */
+.home {
+    width: 100%;
+    min-height: calc(100vh - 96px);
+    background: rgb(241, 241, 241);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4em;
+    padding: 40px 10%;
+}
+
+.home-content {
+    max-width: 720px;
+}
+
+.home-content h3 {
+    font-size: 36px;
+}
+
+.home-content h1 {
+    font-size: 52px;
+    line-height: 1.15;
+    margin-top: 8px;
+}
+
+.home-content .hero-bio {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #333;
+    margin: 24px 0 30px;
+}
+
+.btn-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.btn-1,
+.btn-2 {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-1 {
+    background-color: black;
+    color: white;
+    border: 2px solid black;
+}
+
+.btn-1:hover {
+    background-color: white;
+    color: black;
+}
+
+.btn-2 {
+    background-color: orangered;
+    color: white;
+    border: 2px solid orangered;
+}
+
+.btn-2:hover {
+    background-color: white;
+    color: orangered;
+}
+
+.img-box img {
+    width: 400px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* =========================
+   About Section (Home)
+   ========================= */
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 10%;
+    gap: 5em;
+    background: black;
+}
+
+.about-img img {
+    width: 400px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    box-shadow: 0 0 25px orangered;
+    border-radius: 50%;
+    display: block;
+}
+
+.about-content {
+    max-width: 650px;
+}
+
+.about-content h2 {
+    text-align: left;
+    color: white;
+    font-size: 40px;
+}
+
+.about-content h3 {
+    font-size: 46px;
+    color: white;
+    margin-top: 8px;
+}
+
+.about-content p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 20px 0 28px;
+}
+
+/* =========================
+   Shared Subpage & Card Layout
+   ========================= */
+.page-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 20px 70px;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 36px;
+    color: #111;
+}
+
+.info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid orangered;
+}
+
+.card-title {
+    font-size: 24px;
+    color: #111;
+    margin-bottom: 14px;
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-list li {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    padding-left: 18px;
+    position: relative;
+}
+
+.detail-list li::before {
+    content: "•";
+    color: orangered;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.card-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* =========================
+   Projects Grid
+   ========================= */
+.home-projects {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 10%;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 12px;
+    padding: 26px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid orangered;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-card h3 {
+    font-size: 22px;
+    color: #111;
+}
+
+.project-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #444;
+    flex: 1;
+}
+
+.project-tech {
+    font-size: 14px;
+    color: #222;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.projects-more {
+    text-align: center;
+    margin-top: 32px;
+}
+
+/* =========================
+   Contact Form & Admin
+   ========================= */
+.contact-form {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 20px 70px;
+}
+
+.contact-form h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 38px;
+}
+
+.contact-form form {
+    text-align: center;
+}
+
+.contact-form form .input-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.contact-form form .input-box input,
+.contact-form form textarea,
+.admin-form input[type="text"],
+.admin-form input[type="url"],
+.admin-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    color: black;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.contact-form form textarea {
+    margin-bottom: 20px;
+}
+
+.honeypot-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-header .section-heading {
+    margin-bottom: 0;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: #333;
+}
+
+.admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+.meta-tag {
+    display: block;
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+}
+
+.message-body {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #222;
+    white-space: pre-wrap;
+}
+
+.btn-delete {
+    padding: 8px 14px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+
+.empty-state {
+    color: #555;
+    font-size: 16px;
+}
+
+/* =========================
+   Footer Section
+   ========================= */
+.footer {
+    width: 100%;
+    padding: 36px 20px;
+    background-color: black;
+}
+
+.footer .social {
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.footer .social a {
+    font-size: 22px;
+    color: white;
+    border: 2px solid orangered;
+    width: 40px;
+    height: 40px;
+    line-height: 36px;
+    display: inline-block;
+    text-align: center;
+    border-radius: 50%;
+    margin: 0 8px;
+    box-shadow: inset 0 0 10px orangered, 0 0 10px orangered;
+    transition: 0.3s ease;
+}
+
+.footer .social a:hover {
+    transform: scale(1.15) translateY(-6px);
+    color: orangered;
+}
+
+.footer ul {
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.footer ul li {
+    display: inline-block;
+    padding: 0 14px;
+}
+
+.footer ul li a {
+    color: white;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s ease;
+}
+
+.footer ul li a:hover {
+    border-bottom: 2px solid orangered;
+}
+
+.footer .copyright {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #ccc;
+}
+
+/* =========================
+   Utility & Scrollbar
+   ========================= */
+span {
+    color: orangered;
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: orangered;
+}
+
+::-webkit-scrollbar-track {
+    background-color: black;
+}
+
+/* =========================
+   Responsive Design
+   ========================= */
+@media (max-width: 1100px) {
+    .header {
+        padding: 20px 5%;
+    }
+    .home {
+        padding: 40px 5%;
+        gap: 3em;
+    }
+    .about {
+        padding: 60px 5%;
+        gap: 3em;
+    }
+    .img-box img,
+    .about-img img {
+        width: 320px;
+    }
+    .home-content h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 820px) {
+    .header {
+        flex-wrap: wrap;
+        padding: 16px 5%;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .navbar {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 0 8px;
+        order: 4;
+    }
+    .navbar.active {
+        display: flex;
+    }
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 30px;
+    }
+    .btn-box {
+        justify-content: center;
+    }
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-content h2 {
+        text-align: center;
+    }
+    .about-content h3 {
+        font-size: 34px;
+    }
+    .img-box img,
+    .about-img img {
+        width: 260px;
+    }
+    .contact-form form .input-box {
+        grid-template-columns: 1fr;
+    }
+    .footer ul li {
+        display: block;
+        margin: 8px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-content h1 {
+        font-size: 32px;
+    }
+    .home-content h3 {
+        font-size: 24px;
+    }
+    .section-heading {
+        font-size: 30px;
+    }
+    .info-card {
+        padding: 20px;
+    }
+    .admin-item {
+        flex-direction: column;
+    }
+}
